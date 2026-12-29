@@ -42,7 +42,8 @@ def main():
             raise RuntimeError("Standalone is missing its Bluetooth usage description")
         versions.add(info["CFBundleShortVersionString"])
         binary = bundle / "Contents/MacOS" / info["CFBundleExecutable"]
-        run("/usr/bin/lipo", binary, "-verify_arch", "arm64", "x86_64")
+        for architecture in ("arm64", "x86_64"):
+            run("/usr/bin/lipo", binary, "-verify_arch", architecture)
         run("/usr/bin/codesign", "--verify", "--deep", "--strict", "--all-architectures", bundle)
         load_commands = subprocess.check_output(["/usr/bin/otool", "-l", str(binary)], text=True)
         minimums = re.findall(r"\bminos ([\d.]+)", load_commands)

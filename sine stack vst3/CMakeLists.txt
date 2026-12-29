@@ -14,7 +14,7 @@ set(CMAKE_CXX_STANDARD 17)
 include(FetchContent)
 FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.12 GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(JUCE)
-juce_add_plugin(SineStack COMPANY_NAME "SineStack" BUNDLE_ID "audio.sinestack.synth"
+juce_add_plugin(SineStack COMPANY_NAME "WhiteSnake Studios" BUNDLE_ID "audio.sinestack.synth"
     PLUGIN_MANUFACTURER_CODE Snst PLUGIN_CODE Snst PRODUCT_NAME "Sine Stack"
     ICON_BIG "${SINESTACK_ROOT}/assets/SineStackIcon.png"
     PLIST_TO_MERGE "${SINESTACK_VERSION_PLIST}"
@@ -77,7 +77,8 @@ endif()
 if(APPLE AND "arm64" IN_LIST CMAKE_OSX_ARCHITECTURES AND "x86_64" IN_LIST CMAKE_OSX_ARCHITECTURES)
     foreach(target SineStack_VST3 SineStack_Standalone)
         add_custom_command(TARGET ${target} POST_BUILD
-            COMMAND /usr/bin/lipo "$<TARGET_FILE:${target}>" -verify_arch arm64 x86_64
+            COMMAND /usr/bin/lipo "$<TARGET_FILE:${target}>" -verify_arch arm64
+            COMMAND /usr/bin/lipo "$<TARGET_FILE:${target}>" -verify_arch x86_64
             VERBATIM)
     endforeach()
 endif()

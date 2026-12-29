@@ -50,7 +50,8 @@ def main():
             assert files(bundle) == files(original), f"{key}: payload differs from validated build"
             binary = bundle / "Contents/MacOS/Sine Stack"
             assert binary.stat().st_mode & 0o111
-            run("/usr/bin/lipo", binary, "-verify_arch", "arm64", "x86_64")
+            for architecture in ("arm64", "x86_64"):
+                run("/usr/bin/lipo", binary, "-verify_arch", architecture)
             run("/usr/bin/codesign", "--verify", "--deep", "--strict", "--all-architectures", bundle)
             bom = run("/usr/bin/lsbom", "-s", component / "Bom").decode()
             assert bundle_name + "/Contents/MacOS/Sine Stack" in bom

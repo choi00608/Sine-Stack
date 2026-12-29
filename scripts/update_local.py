@@ -47,8 +47,9 @@ def main():
             verify_bundle(info, revision)
             if source.suffix == ".app" and not info.get("NSBluetoothAlwaysUsageDescription", "").strip():
                 raise RuntimeError("Standalone app is missing its Bluetooth usage description")
-            run("/usr/bin/lipo", source / "Contents/MacOS" / info["CFBundleExecutable"],
-                "-verify_arch", "arm64", "x86_64")
+            for architecture in ("arm64", "x86_64"):
+                run("/usr/bin/lipo", source / "Contents/MacOS" / info["CFBundleExecutable"],
+                    "-verify_arch", architecture)
             # CMake can regenerate Info.plist without relinking. Seal the finished local build.
             run("/usr/bin/codesign", "--force", "--sign", "-", "--timestamp=none", source)
             run("/usr/bin/codesign", "--verify", "--deep", "--strict", "--all-architectures", source)

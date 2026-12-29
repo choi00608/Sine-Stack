@@ -12,7 +12,7 @@
 
 ## 설치
 
-[GitHub Releases](https://github.com/choi00608/Sine-Stack/releases)에 설치 파일이 게시된 뒤 아래 명령으로 **AU·VST3·Sine Stack.app을 한 번에 설치하거나 업데이트**합니다. Python·Homebrew·빌드 도구나 `sudo`는 필요하지 않습니다.
+[GitHub Releases](https://github.com/choi00608/Sine-Stack/releases)의 최신 정식 버전을 설치하려면 아래 명령을 실행하세요. **AU·VST3·Sine Stack.app을 한 번에 설치하거나 업데이트**합니다. Python·Homebrew·빌드 도구나 `sudo`는 필요하지 않습니다.
 
 ```sh
 curl -fL --proto '=https' --proto-redir '=https' \
@@ -25,10 +25,10 @@ curl -fL --proto '=https' --proto-redir '=https' \
 bash "$HOME/Library/Application Support/SineStack/Installer/install.sh"
 ```
 
-릴리스 게시 전이거나 오프라인이라면 같은 버전의 `install.sh`, `SineStack-1.0.2-macOS-Universal.tar.gz`, `SHA256SUMS.txt`를 한 폴더에 놓고 실행합니다.
+오프라인에서는 같은 버전의 `install.sh`, `SineStack-1.0.5-macOS-Universal.tar.gz`, `SHA256SUMS.txt`를 한 폴더에 놓고 실행합니다.
 
 ```sh
-bash install.sh --archive "SineStack-1.0.2-macOS-Universal.tar.gz"
+bash install.sh --archive "SineStack-1.0.5-macOS-Universal.tar.gz"
 ```
 
 파일을 더블클릭해 설치하려면 Releases의 `.pkg`를 사용하세요. **AU·VST3·실행 앱 모두 기본 선택**되며 관리자 인증 후 시스템 전체에 설치됩니다. GitHub의 `Source code (zip)`은 설치 파일이 아닙니다.
@@ -77,7 +77,7 @@ AUDIO CHAIN과 MODULATION을 합쳐 최대 **32개 블록**을 지원합니다. 
 
 ## 버전 정보
 
-현재 문서 기준 버전은 **1.0.2**입니다. 최신 기준값은 루트 [version.json](version.json), 변경 내역은 [CHANGELOG.md](CHANGELOG.md)에서 확인합니다.
+현재 버전은 **1.0.5**입니다. DAW에서 제조사 **WhiteSnake Studios** 아래의 **Sine Stack**을 찾으세요. 기존 프로젝트에서 사용하던 AU·VST3 식별자는 그대로 유지됩니다. 최신 기준값은 루트 [version.json](version.json), 변경 내역은 [CHANGELOG.md](CHANGELOG.md)에서 확인합니다.
 
 - 앱과 플러그인의 **건반 아래 오른쪽**에 현재 실행 중인 버전과 빌드 날짜·시각이 표시됩니다.
 - AU·VST3·Standalone은 공통 버전과 빌드 시각을 사용합니다.

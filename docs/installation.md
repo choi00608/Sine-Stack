@@ -96,13 +96,13 @@ shasum -a 256 -c SHA256SUMS.txt
 
 ### Logic Pro
 
-소프트웨어 악기 트랙의 **Instrument 슬롯 → AU Instruments → SineStack → Sine Stack → Stereo**에서 선택합니다. 오디오 FX 슬롯에서는 찾을 수 없습니다.
+소프트웨어 악기 트랙의 **Instrument 슬롯 → AU Instruments → WhiteSnake Studios → Sine Stack → Stereo**에서 선택합니다. 제조사명 변경 전 배포본은 **SineStack** 아래에 있습니다. 오디오 FX 슬롯에서는 찾을 수 없습니다.
 
 목록에 없다면 **Logic Pro → Settings → Plug-in Manager**에서 Sine Stack을 찾아 **Reset & Rescan Selection**을 실행한 뒤 다시 확인합니다. 메뉴 언어에 따라 표시 이름은 다를 수 있습니다.
 
 ### VST3 호스트
 
-DAW의 악기 또는 플러그인 브라우저에서 **SineStack / Sine Stack**을 검색합니다. 목록에 없다면 해당 DAW의 VST3 재검색 기능을 사용합니다. 현재 제공 파일은 macOS용이므로 Windows 플러그인 폴더에 복사해도 실행되지 않습니다.
+DAW의 악기 또는 플러그인 브라우저에서 **Sine Stack**을 검색합니다. 제조사별로 정렬하면 **WhiteSnake Studios**에서 찾을 수 있습니다. 목록에 없다면 해당 DAW의 VST3 재검색 기능을 사용합니다. 현재 제공 파일은 macOS용이므로 Windows 플러그인 폴더에 복사해도 실행되지 않습니다.
 
 ## 업데이트와 중복 설치
 
