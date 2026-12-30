@@ -1,5 +1,7 @@
 # Sine Stack
 
+**한국어** · [English](README.en.md)
+
 **One wave. Build your chain.**
 
 단순한 파형에서 시작해 기타 이펙터처럼 효과를 하나씩 쌓는 신디사이저입니다. 소스와 오디오 효과를 드래그해 신호 흐름을 만들고, 독립적인 LFO로 여러 파라미터를 움직일 수 있습니다.
