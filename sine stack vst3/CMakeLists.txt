@@ -32,18 +32,9 @@ target_compile_definitions(SineStack_Standalone PRIVATE JUCE_USE_CUSTOM_PLUGIN_S
 target_compile_definitions(SineStack PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_DISPLAY_SPLASH_SCREEN=0 JUCE_VST3_CAN_REPLACE_VST2=0)
 target_link_libraries(SineStack PUBLIC juce::juce_audio_utils juce::juce_dsp PRIVATE juce::juce_recommended_config_flags)
 if(APPLE)
-    # The linker's executable-only signature does not seal the finished VST3 bundle.
-    add_custom_command(TARGET SineStack_VST3 POST_BUILD
-        COMMAND "${CMAKE_COMMAND}" -E make_directory "$<TARGET_BUNDLE_DIR:SineStack_VST3>/Contents/Resources"
-        COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/Source/ThirdPartyNotices.txt" "$<TARGET_BUNDLE_DIR:SineStack_VST3>/Contents/Resources/ThirdPartyNotices.txt"
-        COMMAND /usr/bin/codesign --force --sign - --timestamp=none "$<TARGET_BUNDLE_DIR:SineStack_VST3>"
-        COMMAND /usr/bin/codesign --verify --deep --strict "$<TARGET_BUNDLE_DIR:SineStack_VST3>"
-        VERBATIM)
-    add_custom_command(TARGET SineStack_Standalone POST_BUILD
-        COMMAND "${CMAKE_COMMAND}" -E make_directory "$<TARGET_BUNDLE_DIR:SineStack_Standalone>/Contents/Resources"
-        COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/Source/ThirdPartyNotices.txt" "$<TARGET_BUNDLE_DIR:SineStack_Standalone>/Contents/Resources/ThirdPartyNotices.txt"
-        COMMAND /usr/bin/codesign --force --sign - --timestamp=none "$<TARGET_BUNDLE_DIR:SineStack_Standalone>"
-        VERBATIM)
+    include("${SINESTACK_ROOT}/cmake/BundleNotices.cmake")
+    sinestack_seal_bundle(SineStack_VST3)
+    sinestack_seal_bundle(SineStack_Standalone)
     add_custom_target(install-vst3
         COMMAND "${CMAKE_COMMAND}"
             "-DSOURCE_BUNDLE=$<TARGET_BUNDLE_DIR:SineStack_VST3>"

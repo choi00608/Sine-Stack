@@ -6,7 +6,7 @@ import shutil
 import subprocess
 import uuid
 from pathlib import Path
-from versioning import fingerprint, prepare, read_state, verify_bundle
+from versioning import fingerprint, prepare, read_state, verify_bundle, verify_notices
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -45,6 +45,7 @@ def main():
             source = ROOT / project / "build/SineStack_artefacts/Release" / relative
             info = plistlib.loads((source / "Contents/Info.plist").read_bytes())
             verify_bundle(info, revision)
+            verify_notices(source)
             if source.suffix == ".app" and not info.get("NSBluetoothAlwaysUsageDescription", "").strip():
                 raise RuntimeError("Standalone app is missing its Bluetooth usage description")
             for architecture in ("arm64", "x86_64"):

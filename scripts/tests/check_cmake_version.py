@@ -10,6 +10,8 @@ root = Path(__file__).resolve().parents[2]
 cmake = sys.argv[1] if len(sys.argv) > 1 else "cmake"
 with tempfile.TemporaryDirectory(prefix="sinestack-version-check-") as temporary:
     fixture = Path(temporary)
+    (fixture / "LICENSE").write_text("notice fixture")
+    (fixture / "THIRD_PARTY_NOTICES.md").write_text("notice fixture")
     (fixture / "scripts").mkdir()
     (fixture / "cmake").mkdir()
     shutil.copy2(root / "scripts/versioning.py", fixture / "scripts/versioning.py")

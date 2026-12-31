@@ -6,7 +6,7 @@
 
 Sine Stack is a macOS synthesizer from **WhiteSnake Studios**. Start with a single oscillator, then drag sound sources and effects into a chain. Put a sub oscillator after a drive block to keep the low end clean, or move it before the drive to hear both oscillators distort together. Independent LFOs let you animate the sound as you play.
 
-**1.0.5** · macOS 11 or later · Universal (Apple Silicon and Intel) · AU, VST3 and Standalone
+**1.0.6** · macOS 11 or later · Universal (Apple Silicon and Intel) · AU, VST3 and Standalone
 
 [Download the latest release](https://github.com/choi00608/Sine-Stack/releases/latest) · [Install](#installation) · [Play your first patch](#play-your-first-patch) · [Listen to the factory presets](#factory-presets)
 
@@ -44,10 +44,10 @@ For subsequent updates, run the installed script.
 bash "$HOME/Library/Application Support/SineStack/Installer/install.sh"
 ```
 
-For an offline installation of 1.0.5, download `install.sh`, `SineStack-1.0.5-macOS-Universal.tar.gz` and `SHA256SUMS.txt` from the [same release](https://github.com/choi00608/Sine-Stack/releases/tag/v1.0.5). Open Terminal in the folder containing all three files and run the following command.
+For an offline installation of 1.0.6, download `install.sh`, `SineStack-1.0.6-macOS-Universal.tar.gz` and `SHA256SUMS.txt` from the [same release](https://github.com/choi00608/Sine-Stack/releases/tag/v1.0.6). Open Terminal in the folder containing all three files and run the following command.
 
 ```sh
-bash install.sh --archive "SineStack-1.0.5-macOS-Universal.tar.gz"
+bash install.sh --archive "SineStack-1.0.6-macOS-Universal.tar.gz"
 ```
 
 ### Install for all users
@@ -107,4 +107,6 @@ Further documentation is available in Korean.
 
 Sine Stack's original code and documentation are available under the [MIT License](LICENSE). Copyright (c) 2026 choi00608. Retain the copyright and permission notices when copying or distributing the software.
 
-JUCE 8.0.12, Signalsmith Stretch 1.3.2 and Signalsmith Linear 0.6.6 retain their own licenses. Distribution of builds containing JUCE is also subject to JUCE's AGPLv3 or commercial license terms. See the [dependency and license notes in Korean](docs/reference/dependencies.md).
+JUCE 8.0.12 is available under AGPLv3 or the JUCE commercial license. Signalsmith Stretch 1.3.2 and Linear 0.6.6 use the MIT License. See the [third-party notices](THIRD_PARTY_NOTICES.md) and [dependency notes in Korean](docs/reference/dependencies.md).
+
+Starting with 1.0.6, each bundle includes the [third-party licence texts](packaging/licenses/THIRD-PARTY-LICENSES.txt) and [AGPLv3](packaging/licenses/AGPL-3.0.txt) in `Contents/Resources/`.

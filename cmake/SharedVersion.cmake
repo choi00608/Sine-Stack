@@ -6,6 +6,8 @@ file(GLOB_RECURSE sinestack_version_inputs CONFIGURE_DEPENDS
     "${SINESTACK_ROOT}/sine stack vst3/Source/*" "${SINESTACK_ROOT}/sine stack vst3/cmake/*"
     "${SINESTACK_ROOT}/cmake/*.cmake" "${SINESTACK_ROOT}/assets/*.png")
 file(GLOB sinestack_packaging_inputs CONFIGURE_DEPENDS
+    "${SINESTACK_ROOT}/LICENSE" "${SINESTACK_ROOT}/THIRD_PARTY_NOTICES.md"
+    "${SINESTACK_ROOT}/packaging/licenses/*.txt"
     "${SINESTACK_ROOT}/packaging/*.py" "${SINESTACK_ROOT}/packaging/*.sh"
     "${SINESTACK_ROOT}/packaging/*.txt" "${SINESTACK_ROOT}/packaging/resources/*")
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS

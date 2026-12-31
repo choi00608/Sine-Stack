@@ -14,7 +14,7 @@ from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from versioning import fingerprint, read_state, verify_bundle
+from versioning import fingerprint, read_state, verify_bundle, verify_notices
 
 
 def run(*args):
@@ -38,6 +38,7 @@ def main():
         with (bundle / "Contents/Info.plist").open("rb") as stream:
             info = plistlib.load(stream)
         verify_bundle(info, revision)
+        verify_notices(bundle)
         if bundle.suffix == ".app" and not info.get("NSBluetoothAlwaysUsageDescription", "").strip():
             raise RuntimeError("Standalone is missing its Bluetooth usage description")
         versions.add(info["CFBundleShortVersionString"])
@@ -112,6 +113,10 @@ def main():
             parent = release / {"au": "AU", "vst3": "VST3", "app": "Standalone"}[key]
             parent.mkdir()
             run("/usr/bin/ditto", "--noextattr", "--norsrc", bundle, parent / bundle.name)
+        for name in ("LICENSE", "THIRD_PARTY_NOTICES.md", "packaging/licenses/AGPL-3.0.txt",
+                     "packaging/licenses/THIRD-PARTY-LICENSES.txt"):
+            (release / name).parent.mkdir(exist_ok=True, parents=True)
+            shutil.copy2(ROOT / name, release / name)
         for name in ("install.sh", "INSTALL.txt"):
             shutil.copy2(ROOT / "packaging" / name, release / name)
         with (release / "release.plist").open("wb") as stream:

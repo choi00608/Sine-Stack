@@ -27,10 +27,10 @@ curl -fL --proto '=https' --proto-redir '=https' \
 bash "$HOME/Library/Application Support/SineStack/Installer/install.sh"
 ```
 
-오프라인에서는 같은 버전의 `install.sh`, `SineStack-1.0.5-macOS-Universal.tar.gz`, `SHA256SUMS.txt`를 한 폴더에 놓고 실행합니다.
+오프라인에서는 같은 버전의 `install.sh`, `SineStack-1.0.6-macOS-Universal.tar.gz`, `SHA256SUMS.txt`를 한 폴더에 놓고 실행합니다.
 
 ```sh
-bash install.sh --archive "SineStack-1.0.5-macOS-Universal.tar.gz"
+bash install.sh --archive "SineStack-1.0.6-macOS-Universal.tar.gz"
 ```
 
 파일을 더블클릭해 설치하려면 Releases의 `.pkg`를 사용하세요. **AU·VST3·실행 앱 모두 기본 선택**되며 관리자 인증 후 시스템 전체에 설치됩니다. GitHub의 `Source code (zip)`은 설치 파일이 아닙니다.
@@ -79,7 +79,7 @@ AUDIO CHAIN과 MODULATION을 합쳐 최대 **32개 블록**을 지원합니다. 
 
 ## 버전 정보
 
-현재 버전은 **1.0.5**입니다. DAW에서 제조사 **WhiteSnake Studios** 아래의 **Sine Stack**을 찾으세요. 기존 프로젝트에서 사용하던 AU·VST3 식별자는 그대로 유지됩니다. 최신 기준값은 루트 [version.json](version.json), 변경 내역은 [CHANGELOG.md](CHANGELOG.md)에서 확인합니다.
+현재 버전은 **1.0.6**입니다. DAW에서 제조사 **WhiteSnake Studios** 아래의 **Sine Stack**을 찾으세요. 기존 프로젝트에서 사용하던 AU·VST3 식별자는 그대로 유지됩니다. 최신 기준값은 루트 [version.json](version.json), 변경 내역은 [CHANGELOG.md](CHANGELOG.md)에서 확인합니다.
 
 - 앱과 플러그인의 **건반 아래 오른쪽**에 현재 실행 중인 버전과 빌드 날짜·시각이 표시됩니다.
 - AU·VST3·Standalone은 공통 버전과 빌드 시각을 사용합니다.
@@ -111,4 +111,6 @@ dist/                      생성된 배포 파일 (Git 제외)
 
 Sine Stack의 자체 코드와 관련 문서는 [MIT License](LICENSE)로 제공합니다. 저작권 표기는 `Copyright (c) 2026 choi00608`이며, 복사·수정·재배포 시 라이선스의 저작권 및 허가 고지를 유지해야 합니다.
 
-JUCE 8.0.12, Signalsmith Stretch 1.3.2, Signalsmith Linear 0.6.6 등 외부 코드는 각 원래 라이선스를 따릅니다. 특히 JUCE가 포함된 AU·VST3·실행 앱의 배포에는 JUCE의 AGPLv3 또는 상용 라이선스 조건도 적용되며, 이 프로젝트의 MIT 라이선스가 이를 대체하지 않습니다. 출처와 적용 범위는 [의존성과 라이선스 안내](docs/reference/dependencies.md)를 참고하세요.
+JUCE 8.0.12는 AGPLv3 또는 JUCE 상용 라이선스, Signalsmith Stretch 1.3.2와 Linear 0.6.6은 MIT 라이선스를 따릅니다. [외부 라이선스 고지](THIRD_PARTY_NOTICES.md)와 [의존성 안내](docs/reference/dependencies.md)를 참고하세요.
+
+1.0.6부터 AU·VST3·Standalone의 `Contents/Resources/`에 [외부 라이선스 전문](packaging/licenses/THIRD-PARTY-LICENSES.txt)과 [AGPLv3 원문](packaging/licenses/AGPL-3.0.txt)을 포함합니다.

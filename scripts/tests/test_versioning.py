@@ -22,6 +22,8 @@ class SharedVersionTests(unittest.TestCase):
             (base / "CMakeLists.txt").write_text("project fixture")
             (base / "CMakePresets.json").write_text("{}")
             (base / "Source/Plugin.cpp").write_text("first source")
+        (self.root / "LICENSE").write_text("notice fixture")
+        (self.root / "THIRD_PARTY_NOTICES.md").write_text("notice fixture")
         (self.root / "scripts").mkdir()
         for name in ("versioning.py", "update_local.py"):
             (self.root / "scripts" / name).write_text("script fixture")
@@ -85,6 +87,15 @@ class SharedVersionTests(unittest.TestCase):
         self.assertEqual(self.prepare(), second)
         (folder / "resources").mkdir()
         (folder / "resources/welcome.html").write_text("installer resources")
+        self.assertEqual(self.prepare()["version"], "0.1.3")
+
+    def test_notice_inputs_reserve_new_versions(self):
+        self.prepare()
+        (self.root / "THIRD_PARTY_NOTICES.md").write_text("revised attribution")
+        self.assertEqual(self.prepare()["version"], "0.1.2")
+        folder = self.root / "packaging/licenses"
+        folder.mkdir(parents=True)
+        (folder / "example.txt").write_text("additional licence")
         self.assertEqual(self.prepare()["version"], "0.1.3")
 
     def test_icon_changes_share_version_and_ignore_timestamp_only_changes(self):

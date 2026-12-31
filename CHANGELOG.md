@@ -2,6 +2,12 @@
 
 버전별 개발 변경사항입니다. GitHub에 실제 공개되었는지는 저장소의 Releases에서 확인하세요. 현재 버전 기준은 [version.json](version.json)입니다.
 
+## 1.0.6
+
+- AU·VST3·Standalone에 VST3 SDK와 AudioUnitSDK 등 [외부 구성 요소 고지](THIRD_PARTY_NOTICES.md), 자체 MIT 라이선스와 AGPLv3 전문을 포함했습니다.
+- 두 프로젝트에서 공통 빌드 절차로 서명 전에 고지를 복사합니다. 로컬 설치와 패키지 생성 전에 고지 파일 6개를 검사합니다.
+- 신호 처리와 프리셋 형식은 1.0.5와 같습니다.
+
 ## 1.0.5 — 2026-12-29
 
 - AU·VST3 제조사 표시명을 **WhiteSnake Studios**로 통일하고 Logic Pro 메뉴 경로를 설치 안내에 반영했습니다.

@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def fingerprint(root):
-    files = []
+    files = [root / name for name in ("LICENSE", "THIRD_PARTY_NOTICES.md")]
+    files.extend((root / "packaging/licenses").glob("*.txt"))
     for project in ("sine stack au", "sine stack vst3"):
         base = root / project
         files.extend((base / "CMakeLists.txt", base / "CMakePresets.json"))
@@ -32,6 +33,22 @@ def fingerprint(root):
         digest.update(len(name).to_bytes(8, "big") + name)
         digest.update(len(content).to_bytes(8, "big") + content)
     return digest.hexdigest()
+
+
+def verify_notices(bundle, root=ROOT):
+    resources = bundle / "Contents/Resources"
+    project = "sine stack vst3" if bundle.suffix == ".vst3" else "sine stack au"
+    signalsmith = root / project / "Source/ThirdPartyNotices.txt"
+    for source in (root / "LICENSE", root / "THIRD_PARTY_NOTICES.md", signalsmith,
+                   root / "packaging/licenses/AGPL-3.0.txt",
+                   root / "packaging/licenses/THIRD-PARTY-LICENSES.txt"):
+        data = (resources / source.name).read_bytes()
+        if not data or data != source.read_bytes():
+            raise RuntimeError(f"{bundle}: missing or outdated {source.name}")
+    # JUCE 8.0.12 LICENSE.md, independent of the local FetchContent checkout.
+    juce = (resources / "JUCE-LICENSE.md").read_bytes()
+    if hashlib.sha256(juce).hexdigest() != "2633539bb26d244f0966fbc4df59400ea99bdf575fa96291851c1c3ff3456146":
+        raise RuntimeError(f"{bundle}: incorrect JUCE-LICENSE.md")
 
 
 def next_version(version):

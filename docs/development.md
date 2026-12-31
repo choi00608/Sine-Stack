@@ -59,7 +59,10 @@ ctest --test-dir "sine stack vst3/build" --output-on-failure
 
 python3 -m unittest discover -s scripts/tests -v
 python3 scripts/tests/check_cmake_version.py cmake
+python3 scripts/tests/check_notices.py "sine stack au/build/_deps/juce-src"
 ```
+
+고지 검사는 JUCE와 두 프로젝트의 Signalsmith 라이선스 원문을 대조합니다. JUCE 경로를 별도로 지정했다면 마지막 명령의 인수로 해당 SDK 폴더를 사용하세요.
 
 배포 파일 생성과 설치 도구의 임시 환경 검사는 [배포 안내](releases.md#배포-파일-만들기)를 참고하세요.
 
